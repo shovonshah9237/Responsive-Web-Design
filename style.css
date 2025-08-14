@@ -1,0 +1,95 @@
+/* Base Styles - Mobile First */
+
+/* Mobile View (default) */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff; /* Light background for mobile */
+    color: #000; /* Black text color */
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 column grid for mobile */
+    gap: 10px; /* 10px gap between rows and columns */
+    padding: 20px;
+}
+
+figure {
+    background-color: #f9f9f9; /* Light background for figures */
+    padding: 10px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Tablet View - 772px and above */
+@media (min-width: 772px) {
+    .container {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns grid for tablet */
+    }
+
+    figure {
+        border-radius: 50%; /* Make figures circular */
+    }
+
+    figure:last-child {
+        grid-column: span 2; /* Last figure takes both columns */
+    }
+}
+
+/* Large Screen View - 992px and above */
+@media (min-width: 992px) {
+    .container {
+        grid-template-columns: repeat(3, 1fr); /* 3 columns grid for large screens */
+    }
+
+    figure:nth-child(3n) {
+        grid-column: span 2; /* Every 3rd figure takes both columns */
+    }
+
+    figure {
+        border-radius: 0; /* Remove border radius from all figures */
+    }
+}
+
+/* Prefers Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto; /* Remove scroll behavior */
+    }
+}
+
+/* Dark Mode Color Scheme */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #121212; /* Dark background */
+        color: #e0e0e0; /* Light text color */
+    }
+
+    figure {
+        background-color: #333333; /* Dark background for figures */
+        color: #f0f0f0; /* Light text color */
+        border: 1px solid #000; /* Dark border */
+    }
+}
+
+/* Accessibility - Fix color contrast errors */
+@media (prefers-color-scheme: dark) {
+    figure {
+        background-color: #333333;
+        color: #ffff00; /* Lighter yellow text for contrast */
+        border: 1px solid black;
+    }
+}
